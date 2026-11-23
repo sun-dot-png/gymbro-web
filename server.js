@@ -74,7 +74,7 @@ const pool = mysql2.createPool({
 const db = pool.promise()
 
 pool.on('connection', (conn) => conn.query("SET time_zone = '+7:00'"))
-async function trackVisior(ip) {
+async function trackVisitor(ip) {
     const now = new Date().toLocaleString('sv-SE', {timeZone: 'Asia/Bangkok'})
     const today = now.slice(0,10)   
 
@@ -101,7 +101,7 @@ async function  getTotalCount() {
 
 app.get('/', async (req, res) => {
     try{
-        await trackVisior(req.ip)
+        await trackVisitor(req.ip)
         const [today, total] = await Promise.all([getTodayCount(), getTotalCount()])
         res.send(`
             <h1>Home</h1>
@@ -133,16 +133,21 @@ app.post("/register", async (req, res) => {
         })
     }
     if(!/^\S+@\S+\.\S+$/.test(email)) {
-        return res.status(401).json("Email's structure wrong")
+        return res.status(400).json({
+            success: false,
+            message: "Invalid email format"
+        })
     }
     if (password !== confirmPassword) {
         return res.status(400).json({
             success:false,
-            message: "Password not match"
+            message: "Passwords do not match"
         })
     }
     if(password.length < 8){
-        return res.status(401).json("Password must be at least 8 characters")
+        return res.status(400).json({
+            success: false,
+            message: "Password must be at least 8 characters"})
     }
     try {
         const hash = await bcrypt.hash(password, 10)
@@ -150,7 +155,7 @@ app.post("/register", async (req, res) => {
         res.status(201).json({success: true, message: "Register Successful"})
     } catch(err){
         if(err.code === "ER_DUP_ENTRY"){
-            const field = err.sqlMessage.includes("email") ? "Email" : "Username"
+            const field = err.sqlMessage.includes("for key 'users.email'") ? "Email" : "Username"
             return res.status(409).json({success: false, message: `${field} already exists`})
         }
         console.error(err)
@@ -177,7 +182,7 @@ app.post("/login", async (req, res) => {
         res.json({success: true, message: "Login Successful"})
     } catch(err){
         console.error(err)
-        res.status(500).json({success: true, message: "Internal Server Error"})
+        res.status(500).json({success: false, message: "Internal Server Error"})
     }
 });
 
@@ -296,10 +301,10 @@ app.get("/api/profile", requireAuth, async (req, res) => {
         if(rows.length === 0){
             return res.status(404).json({
                 success: false,
-                message: "User not fo"
+                message: "User not found"
             })
         }
-        res.status(201).json({
+        res.status(200).json({
             success: true,
             user: rows[0]
         })
@@ -326,7 +331,7 @@ app.put("/api/profile/username", requireAuth, async (req, res) => {
         req.session.user.username = username
         res.json({
             success: true,
-            message: "Username Updated:", username
+            message: "Username Updated", username
         })
     }catch(err){
         if(err.code === "ER_DUP_ENTRY"){
@@ -337,6 +342,7 @@ app.put("/api/profile/username", requireAuth, async (req, res) => {
         }
         console.error(err)
         res.status(500).json({
+            success: false,
             message: "Internal Server Error"
         })
     }
@@ -354,6 +360,12 @@ app.put("/api/profile/password", requireAuth, async (req,res) => {
     if(newPassword !== confirmPassword){
         return res.status(400).json({ 
             success: false, 
+            message: "Passwords do not match"
+        })
+    }
+    if(newPassword.length < 8){
+        return res.status(400).json({
+            success: false,
             message: "Password must be at least 8 characters"
         })
     }
@@ -412,7 +424,7 @@ app.put("/api/profile/email", requireAuth, async(req, res) => {
         await db.query("UPDATE users SET email = ? WHERE id = ?", [email, req.session.user.id])
         res.json({
             success: true,
-            message: "Email Updated", emaul
+            message: "Email Updated", email
         })
     } catch(err){
         if (err.code === "ER_DUP_ENTRY"){
@@ -529,7 +541,7 @@ app.post("/reset-password", async (req, res) => {
             [sha256(String(token))]
         )
         if (rows.length === 0){
-            return res.json(400).json({
+            return res.status(400).json({
             success: false,
             message: "Reset link is invalid or has expired"
         })
