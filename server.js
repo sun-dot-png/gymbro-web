@@ -50,7 +50,7 @@ app.use(
     cookie: {
       httpOnly: true,
       sameSite: "lax",
-      secure: process.env.NODE_ENV === "production",
+      secure: { secure: process.env.NODE_ENV === "production"},
       maxAge: 1000 * 60 * 60 * 2
     }
   })
@@ -559,6 +559,68 @@ app.post("/reset-password", async (req, res) => {
         res.status(500).json({ success: false, 
             message: "Internal Server Error"
         })
+    }
+})
+
+//Database Exercises
+app.get('/api/exercises', async (req, res) => {
+  try {
+    const muscle = req.query.muscle;
+    const [rows] = await db.query(`
+      SELECT e.id, e.name, e.target, e.image, s.title, s.detail
+      FROM exercises e
+      LEFT JOIN exercise_steps s ON s.exercise_id = e.id
+      WHERE e.muscle_group = ?
+      ORDER BY e.id, s.step_order
+    `, [muscle]);
+
+    const exercises = [];
+    rows.forEach(row => {
+      let ex = exercises.find(e => e.id === row.id);
+      if (!ex) {
+        ex = { id: row.id, name: row.name, target: row.target, image: row.image, steps: [] };
+        exercises.push(ex);
+      }
+      if (row.title) ex.steps.push({ title: row.title, detail: row.detail });
+    });
+
+    res.json(exercises);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: err.message });
+  }
+});
+
+//Database HomePage
+app.get("/api/categories", async (req, res) => {
+    try{
+        const [rows] = await db.query('SELECT id, name, emoji, image, link, description FROM categories ORDER BY sort_order')
+        res.json(rows)
+    }catch(err){
+        console.error(err)
+        res.status(500).json({error: err.message})
+    }
+})
+
+//Database Cardio
+app.get("/api/cardio", async (req, res) => {
+    try{
+        const [rows] = await db.query('SELECT id, name, image FROM cardio_activities ORDER BY sort_order')
+        res.json(rows)
+    }catch(err){
+        console.error(err)
+        res.status(500).json({error: err.message})
+    }
+})
+
+//Database Food
+app.get("/api/nutrition", async (req, res) => {
+    try{
+        const [rows] = await db.query('SELECT id, title, image, description FROM nutrition_topics ORDER BY sort_order')
+        res.json(rows)
+    }catch(err){
+        console.error(err)
+        res.status(500).json({error: err.message})
     }
 })
 
