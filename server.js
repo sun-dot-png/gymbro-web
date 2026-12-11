@@ -624,6 +624,17 @@ app.get("/api/nutrition", async (req, res) => {
     }
 })
 
+//Database MuscleGroup
+app.get("/api/muscle-groups", async (req, res) => {
+    try{
+        const [rows] = await db.query('SELECT id, name, image, link FROM muscle_groups ORDER BY sort_order')
+        res.json(rows)
+    }catch(err){
+        console.error(err)
+        res.status(500).json({error: err.message})
+    }
+})
+
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
     console.log(`Server running on port:http://localhost:${PORT}`);

@@ -4,7 +4,18 @@ INSERT INTO categories (id, name, emoji, image, link, description, sort_order) V
 (2, 'Cardio', '👟', 'cardio.jpg', 'cardio.html', 'Cardios are activities for practicing your heart and your lung, also they can help you for weight training too by control your breathing and can make you lift more rep.', 2),
 (3, 'Food', '🍽️', 'Food.jpg', 'food.html', 'Food is very important thing because they are things that going to fix your muscle after you destroy it by weight training and cardio, perhaps if you not control what you eat, weight training and cardio will be useless.', 3);
 
-/*Exercises*?
+/*MuscleGroup*/
+INSERT INTO muscle_groups (id, name, image, link, sort_order) VALUES
+(1, 'Chest', 'chest.jpg', 'chest.html', 1),
+(2, 'Back', 'back.jpg', 'back.html', 2),
+(3, 'Core', 'core.jpg', 'core.html', 3),
+(4, 'Legs', 'legs.webp', 'legs.html', 4),
+(5, 'Biceps', 'biceps.jpg', 'biceps.html', 5),
+(6, 'Triceps', 'tricpes.jpg', 'triceps.html', 6),
+(7, 'Forearms', 'Forearms.jpeg', 'forearms.html', 7),
+(8, 'Shoulders', 'shoulders.jpeg', 'shoulders.html', 8);
+
+/*Exercises*/
 /*Chest*/
 INSERT INTO exercises (name, target, muscle_group, image) VALUES
 ('Bench Press', 'Chest', 'Chest', 'bench-press.jpeg'),

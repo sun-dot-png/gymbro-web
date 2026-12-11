@@ -9,6 +9,15 @@ CREATE TABLE categories (
   sort_order INT DEFAULT 0
 );
 
+/*MuscleGroup*/
+CREATE TABLE muscle_groups (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(50) NOT NULL,
+  image VARCHAR(255),
+  link VARCHAR(100),
+  sort_order INT DEFAULT 0
+);
+
 /*Exercises*/
 CREATE TABLE exercises (
   id INT AUTO_INCREMENT PRIMARY KEY,
