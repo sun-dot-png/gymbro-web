@@ -1,0 +1,54 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const input = "w-full rounded-lg border border-line bg-input px-[15px] py-3 text-fg outline-none placeholder:text-[#777f87] focus:border-lime focus:shadow-[0_0_8px_var(--color-glow)]";
+const label = "text-sm font-medium";
+---
+<Layout title="GymBro">
+  <div class="mx-auto max-w-[1320px] px-3 py-6">
+    <div class="mb-6 flex justify-end">
+      <button id="theme-toggle" title="Toggle Theme" class="flex size-[45px] cursor-pointer items-center justify-center rounded-full border border-lime hover:bg-lime">
+        <span id="theme-icon">🌙</span>
+      </button>
+    </div>
+  </div>
+
+  <h1 class="p-2.5 text-center text-[2.5rem] font-medium leading-tight">
+    Welcome to
+    <span class="text-5xl font-bold text-[#6c757d] ml-2">Gym</span>
+    <span class="text-5xl font-bold text-lime">Bro</span>
+    <br>
+    Website 💪🏻
+  </h1>
+
+  <main class="flex justify-center px-4 py-8">
+    <div class="flex min-h-[520px] w-[400px] max-w-full flex-col items-center rounded-2xl border border-box-line bg-card px-8 py-12 shadow-[0_0_15px_var(--color-glow)]">
+      <h3 class="mb-2 text-[1.75rem] font-medium text-lime">Register</h3>
+      <p class="mb-4 text-[gray]">Welcome to the club!</p>
+
+      <form id="registerForm">
+        <div class="flex w-full flex-col gap-2.5 px-2.5 py-[25px]">
+          <label for="username" class={label}>Username</label>
+          <input type="text" id="username" placeholder="Enter Username" required class={input} />
+
+          <label for="email" class={label}>Email</label>
+          <input type="email" id="email" placeholder="Enter Email" required class={input} />
+
+          <label for="password" class={label}>Password</label>
+          <input type="password" id="password" placeholder="Enter password" required class={input} />
+
+          <label for="Cpassword" class={label}>Confirm Password</label>
+          <input type="password" id="Cpassword" placeholder="Enter Confirm password" required class={input} />
+        </div>
+        <button type="submit" class="w-full cursor-pointer rounded-md bg-lime px-3 py-1.5 text-on-lime hover:bg-lime-hover">Register</button>
+      </form>
+      <p class="mt-5 text-center text-sm pb-2.5">
+        Already have an account ?
+      </p>
+      <a href="/login" class="text-lime underline white text-sm">Login</a>
+    </div>
+  </main>
+
+  <script is:inline src="/js/script.js"></script>
+  <script is:inline src="/js/register.js"></script>
+</Layout>

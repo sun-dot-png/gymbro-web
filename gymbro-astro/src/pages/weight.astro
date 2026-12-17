@@ -1,0 +1,28 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+<Layout title="GymBro - Weight Training">
+  <div class="mx-auto max-w-[1320px] px-3 py-6">
+    <header class="mb-6 flex items-center justify-between">
+      <a href="/" class="text-5xl font-bold">
+        <span class="text-[#6c757d]">Gym</span><span class="text-lime">Bro</span>
+      </a>
+      <button id="theme-toggle" title="Toggle Theme" class="flex size-[45px] cursor-pointer items-center justify-center rounded-full border border-lime hover:bg-lime">
+        <span id="theme-icon">🌙</span>
+      </button>
+    </header>
+
+    <section class="mb-6 rounded-md border border-glass-line bg-glass p-6 shadow-lg backdrop-blur-md">
+      <h1 class="mb-4 text-[2.5rem] font-medium leading-tight text-lime">Weight Training Info 💪🏻</h1>
+      <p class="text-xl">Weight training are activities have drag movement, also it is the activity to destroy muscles and recovery, after recovery they will getting bigger and stronger.</p>
+    </section>
+
+    <h3 class="mb-4 text-[1.75rem] font-medium text-lime">Muscles Group</h3>
+    <div id="muscle-list" class="mb-6 flex flex-wrap justify-center gap-6"></div>
+
+    <a href="/" class="inline-block rounded-md border border-lime px-6 py-1.5 text-lime hover:bg-lime hover:text-on-lime">← Back to Home</a>
+  </div>
+
+  <script is:inline src="/js/script.js"></script>
+  <script is:inline src="/js/muscleGroups.js"></script>
+</Layout>

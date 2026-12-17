@@ -1,0 +1,73 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const box = "rounded-md border border-glass-line bg-glass p-6 shadow-lg backdrop-blur-md";
+const title = "mb-4 text-[1.75rem] font-medium text-lime";
+
+const features = [
+  { name: "🏋️ Weight Training", text: "Learn postures for each muscle group.", link: "/weight" },
+  { name: "🏃 Cardio", text: "Pick an activity and check your heart rate zone.", link: "/cardio" },
+  { name: "🥗 Food", text: "Understand nutrition, BMI and TDEE.", link: "/food" },
+];
+
+const tips = [
+  "Warm up before every workout. 🙆",
+  "Good form comes before heavy weight. 🏋",
+  "Rest and sleep well so your muscles can recover. 💤",
+];
+---
+<Layout title="GymBro - About Me">
+  <div class="mx-auto max-w-[1320px] px-3 py-6">
+    <header class="mb-6 flex items-center justify-between">
+      <a href="/" class="text-5xl font-bold">
+        <span class="text-[#6c757d]">Gym</span><span class="text-lime">Bro</span>
+      </a>
+      <button id="theme-toggle" title="Toggle Theme" class="flex size-[45px] cursor-pointer items-center justify-center rounded-full border border-lime hover:bg-lime">
+        <span id="theme-icon">🌙</span>
+      </button>
+    </header>
+
+    <section class={`${box} mb-6 grid items-center gap-6 md:grid-cols-3`}>
+      <div class="md:col-span-2">
+        <h1 class="mb-4 text-[2.5rem] font-medium text-lime">About Me 🏋️‍♂️</h1>
+        <p class="mb-4 text-xl">Welcome, I am your <strong>GymBro</strong></p>
+        <p>Ey! You must be a new face here. Don't worry, I won't bully you, because I was like you before. Anyway, I'm glad that you decided to start. Welcome to the club, buddy.</p>
+      </div>
+      <div class="text-center">
+        <div class="inline-block rounded-full border border-glass-line p-4 shadow-lg">
+          <span class="text-7xl">💪🏻</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="mb-6 grid gap-6 md:grid-cols-2">
+      <section class={box}>
+        <h4 class="mb-2 text-2xl text-lime">🎯 My Goal</h4>
+        <p>I would like to make you better, no matter how hard it is.</p>
+      </section>
+      <section class={box}>
+        <h4 class="mb-2 text-2xl text-lime">⚡ Lifestyle & Training</h4>
+        <p>Discipline over motivation. Show up, even on lazy days.</p>
+      </section>
+    </div>
+
+    <h3 class={title}>What you can do here</h3>
+    <div class="mb-6 grid gap-6 md:grid-cols-3">
+      {features.map((item) => (
+        <a href={item.link} class={`${box} block transition hover:-translate-y-2 hover:border-lime`}>
+          <h4 class="mb-2 text-xl text-lime">{item.name}</h4>
+          <p>{item.text}</p>
+        </a>
+      ))}
+    </div>
+
+    <h3 class={title}>Beginner Tips</h3>
+    <ul class={`${box} mb-6 list-inside list-disc space-y-2`}>
+      {tips.map((tip) => <li>{tip}</li>)}
+    </ul>
+
+    <a href="/" class="inline-block rounded-md border border-lime px-6 py-1.5 text-lime hover:bg-lime hover:text-on-lime">← Back to Home</a>
+  </div>
+
+  <script is:inline src="/js/script.js"></script>
+</Layout>
