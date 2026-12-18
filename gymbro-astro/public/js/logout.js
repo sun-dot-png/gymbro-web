@@ -8,7 +8,7 @@ logoutBtn.addEventListener("click", async function(){
         const result = await response.json();
         if (response.ok && result.success){
             alert(result.message)
-            window.location.href = "login.html";
+            window.location.href = "/login";
         } else {
             alert(result.message)
         }

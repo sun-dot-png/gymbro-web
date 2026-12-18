@@ -17,7 +17,7 @@ if (loginForm){
             const data = await response.json();
             if (response.ok && data.success) {
                 alert("Login successful!");
-                window.location.href = "index.html";
+                window.location.href = "/";
             } else {
                 alert(data.message || "Username or Password incorrect")
             }
