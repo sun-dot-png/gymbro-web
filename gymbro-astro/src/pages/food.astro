@@ -1,0 +1,70 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const box = "mb-6 rounded-md border border-glass-line bg-glass p-6 shadow-lg backdrop-blur-md";
+const h1 = "mb-4 text-[2.5rem] font-medium leading-tight text-lime";
+const h3 = "mb-2 text-[1.75rem] font-medium text-lime";
+const field = "rounded-lg border border-glass-line bg-input px-3 py-2 text-fg outline-none focus:border-lime";
+const btn = "inline-block cursor-pointer rounded-md border border-lime px-6 py-1.5 text-lime hover:bg-lime hover:text-on-lime";
+
+const levels = [
+  ["Less than 18.5", "Too slim (Malnutrition)"],
+  ["18.5 - 22.9", "You cool bro 😎 (Healthy)"],
+  ["23.0 - 24.9", "Overweight"],
+  ["25.0 - 29.9", "Obesity Class 1"],
+  ["More than or equal 30.0", "Obesity Class 2"],
+];
+---
+<Layout title="GymBro - Food & Nutrition">
+  <div class="mx-auto max-w-[1320px] px-3 py-6">
+    <header class="mb-6 flex items-center justify-between">
+      <a href="/" class="text-5xl font-bold">
+        <span class="text-[#6c757d]">Gym</span><span class="text-lime">Bro</span>
+      </a>
+      <button id="theme-toggle" title="Toggle Theme" class="flex size-[45px] cursor-pointer items-center justify-center rounded-full border border-lime hover:bg-lime">
+        <span id="theme-icon">🌙</span>
+      </button>
+    </header>
+
+    <section class={box}>
+      <h1 class={h1}>Food & Nutrition Info 🥑</h1>
+      <p class="text-xl">Nutrition is the foundation of fitness. Understanding your nutrients, body mass index, and daily energy expenditure will help you reach your goals faster whether bulking or cutting.</p>
+    </section>
+
+    <div id="nutrition-list" class="mb-6 flex flex-wrap justify-center gap-6"></div>
+
+    <section class="mb-6 md:w-1/3">
+      <h3 class={h3}>Don't know your BMI ?</h3>
+
+      <label for="weight" class="mb-2 mt-3 block">Enter your weight</label>
+      <input type="number" step="any" id="weight" placeholder="Weight(KG)" class={field} />
+
+      <label for="height" class="mb-2 mt-3 block">Enter your height</label>
+      <input type="number" step="any" id="height" placeholder="Height(Meters)" class={field} />
+      <br>
+      <button id="calculatebtn" class={`${btn} my-4 block`}>Calculate</button>
+
+      <h3 class={h3}>Your BMI :</h3>
+      <div id="result" class="w-[250px] text-left text-lg">0.0</div>
+    </section>
+
+    <a href="/bmi_history" class="mb-6 inline-block font-bold text-orange underline hover:underline">See your BMI history</a>
+
+    <section class="mb-6 space-y-1">
+      <h3 class={h3}>See your result</h3>
+      {levels.map(([range, text], i) => (
+        <div class="text-lime">
+          <strong>{range}</strong> = {text}
+          {i === levels.length - 1 && <strong class="text-[red]"> (Red Zone / Danger)</strong>}
+        </div>
+      ))}
+    </section>
+
+    <a href="/" class={btn}>← Back to Home</a>
+  </div>
+
+  <script is:inline src="/js/bmi-history.js"></script>
+  <script is:inline src="/js/calculate.js"></script>
+  <script is:inline src="/js/script.js"></script>
+  <script is:inline src="/js/food.js"></script>
+</Layout>

@@ -41,7 +41,7 @@ const requireAuth = (req, res, next) =>
 app.set('trust proxy', 1)
 app.use(express.json())
 app.use(cors())
-app.use(express.static(path.join(__dirname, "view")));
+app.use(express.static(path.join(__dirname, "gymbro-astro", "dist")));
 app.use(
   session({
     secret: process.env.SESSION_SECRET,
@@ -50,7 +50,7 @@ app.use(
     cookie: {
       httpOnly: true,
       sameSite: "lax",
-      secure: { secure: process.env.NODE_ENV === "production"},
+      secure: process.env.NODE_ENV === "production",
       maxAge: 1000 * 60 * 60 * 2
     }
   })

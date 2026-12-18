@@ -1,0 +1,104 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const input = "w-full rounded-lg border border-line bg-input px-[15px] py-3 text-fg outline-none placeholder:text-[#777f87] focus:border-lime focus:shadow-[0_0_8px_var(--color-glow)]";
+const btn = "cursor-pointer rounded-md bg-lime px-3 py-1.5 text-on-lime hover:bg-lime-hover";
+const btnCancel = "cursor-pointer rounded-lg border border-[#6c757d] px-5 py-2 font-semibold text-[#6c757d] hover:bg-[#6c757d] hover:text-white";
+const modal = "m-auto w-[calc(100%-1rem)] max-w-[500px] rounded-2xl border border-glass-line bg-card text-fg shadow-[0_0_25px_var(--color-glow)] backdrop:bg-black/75";
+const head = "flex items-center gap-3.5 border-b border-line px-6 py-5";
+const icon = "flex size-[45px] shrink-0 items-center justify-center rounded-[10px] bg-lime/10 text-[22px] text-lime";
+const foot = "flex justify-end gap-2 border-t border-line px-6 py-4";
+const label = "mb-1.5 block text-sm font-medium";
+---
+<Layout title="GymBro">
+  <div class="mx-auto max-w-[1320px] px-3 py-6">
+    <div class="mr-5 lg:mb-6 flex justify-end ml-1">
+      <button id="theme-toggle" title="Toggle Theme" class="flex size-[45px] cursor-pointer items-center justify-center rounded-full border border-lime hover:bg-lime">
+        <span id="theme-icon">🌙</span>
+      </button>
+    </div>
+  </div>
+
+  <h1 class="p-2.5 text-center text-[2.5rem] font-medium leading-tight">
+    Welcome to
+    <span class="text-5xl font-bold text-[#6c757d] ml-2">Gym</span>
+    <span class="text-5xl font-bold text-lime">Bro</span>
+    <br>
+    Website 💪🏻
+  </h1>
+
+  <main class="flex justify-center px-4 py-8">
+    <div class="flex min-h-[520px] w-[400px] max-w-full flex-col items-center rounded-2xl border border-box-line bg-card px-8 py-12 shadow-[0_0_15px_var(--color-glow)]">
+      <h3 class="mb-2 text-[1.75rem] font-medium text-lime">Login</h3>
+      <p class="mb-4 text-[gray]">Welcome to the club!</p>
+
+      <form id="loginForm">
+        <div class="flex w-full flex-col gap-2.5 px-2.5 py-[25px]">
+          <label for="username" class="text-sm font-medium">Username</label>
+          <input type="text" id="username" placeholder="Enter Username" required class={input} />
+          <label for="password" class="text-sm font-medium">Password</label>
+          <input type="password" id="password" placeholder="Enter password" required class={input} />
+          <a href="#" id="forgotLink" class="text-lime underline">Forgot password?</a>
+        </div>
+        <button type="submit" class={`w-full ${btn}`}>Login</button>
+      </form>
+
+      <p class="mt-5 text-center text-sm pb-2.5">
+        Don't have an account ?
+      </p>
+      <a href="/register" class="text-lime underline white text-sm">Register</a>
+    </div>
+  </main>
+
+  <dialog id="forgotModal" class={modal}>
+    <form id="forgotForm">
+      <div class={head}>
+        <div class={icon}><i class="bi bi-envelope"></i></div>
+        <div>
+          <h5 class="text-xl font-bold text-lime">Forgot Password</h5>
+          <p class="text-[13px] text-muted">We'll send a reset link to your email</p>
+        </div>
+        <button type="button" aria-label="Close" onclick="this.closest('dialog').close()" class="ml-auto cursor-pointer">✕</button>
+      </div>
+      <div class="p-6">
+        <label for="forgotEmail" class={label}>Email</label>
+        <input type="email" id="forgotEmail" placeholder="name@example.com" required class={input} />
+      </div>
+      <div class={foot}>
+        <button type="button" onclick="this.closest('dialog').close()" class={btnCancel}>Cancel</button>
+        <button type="submit" class={`${btn} px-5 py-2 font-semibold`}>Send link</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="resetModal" class={modal}>
+    <form id="resetForm">
+      <div class={head}>
+        <div class={icon}><i class="bi bi-key"></i></div>
+        <div>
+          <h5 class="text-xl font-bold text-lime">Reset Password</h5>
+          <p class="text-[13px] text-muted">Choose a new password</p>
+        </div>
+        <button type="button" aria-label="Close" onclick="this.closest('dialog').close()" class="ml-auto cursor-pointer">✕</button>
+      </div>
+      <div class="space-y-4 p-6">
+        <div>
+          <label for="resetNewPassword" class={label}>New password</label>
+          <input type="password" id="resetNewPassword" placeholder="At least 8 characters" minlength="8" required class={input} />
+        </div>
+        <div>
+          <label for="resetConfirmPassword" class={label}>Confirm new password</label>
+          <input type="password" id="resetConfirmPassword" placeholder="Re-enter new password" required class={input} />
+        </div>
+      </div>
+      <div class={foot}>
+        <button type="button" onclick="this.closest('dialog').close()" class={btnCancel}>Cancel</button>
+        <button type="submit" class={`${btn} px-5 py-2 font-semibold`}>Reset password</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script is:inline src="/js/script.js"></script>
+  <script is:inline src="/js/login.js"></script>
+  <script is:inline src="/js/forgot.js"></script>
+</Layout>

@@ -1,0 +1,67 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const box = "mb-6 rounded-md border border-glass-line bg-glass p-6 shadow-lg backdrop-blur-md";
+const h1 = "mb-4 text-[2.5rem] font-medium leading-tight text-lime";
+const h3 = "mb-4 text-[1.75rem] font-medium text-lime";
+const field = "rounded-lg border border-glass-line bg-input px-3 py-2 text-fg outline-none focus:border-lime";
+const btn = "inline-block cursor-pointer rounded-md border border-lime px-6 py-1.5 text-lime hover:bg-lime hover:text-on-lime";
+
+const zones = [
+  ["Zone 1 (50% – 60% of Max HR)", "Very Light / Warm-Up: Used for warming up, active recovery, and improving basic blood circulation."],
+  ["Zone 2 (60% – 70% of Max HR)", "Light / Endurance & Fat-Burning: Builds aerobic endurance and efficiently utilizes fat as a primary fuel source."],
+  ["Zone 3 (70% – 80% of Max HR)", "Moderate / Aerobic: Improves overall cardiovascular fitness, lung strength, and muscle conditioning."],
+  ["Zone 4 (80% – 90% of Max HR)", "Hard / Threshold & Speed: Increases anaerobic threshold, speed endurance, and carbohydrate metabolism."],
+  ["Zone 5 (90% – 100% of Max HR)", "Maximum / Peak Capacity: Reaches maximum exertion for short, high-intensity intervals meant for well-trained athletes."],
+];
+---
+<Layout title="GymBro - Cardio">
+  <div class="mx-auto max-w-[1320px] px-3 py-6">
+    <header class="mb-6 flex items-center justify-between">
+      <a href="/" class="text-5xl font-bold">
+        <span class="text-[#6c757d]">Gym</span><span class="text-lime">Bro</span>
+      </a>
+      <button id="theme-toggle" title="Toggle Theme" class="flex size-[45px] cursor-pointer items-center justify-center rounded-full border border-lime hover:bg-lime">
+        <span id="theme-icon">🌙</span>
+      </button>
+    </header>
+
+    <section class={box}>
+      <h1 class={h1}>Cardio Info 👟</h1>
+      <p class="text-xl">Cardios are activities for practicing your heart and your lung, also they can help you for weight training too by control your breathing and can make you lift more rep.</p>
+    </section>
+
+    <section class={`${box} space-y-4 text-xl`}>
+      <h1 class={h1}>Heart Rate Zone ❤️‍🔥</h1>
+      <p>A range of heartbeats per minute (bpm) that measures how hard your heart is working during physical exercise, typically calculated as a percentage of your maximum heart rate (Max HR).</p>
+      <p><strong class="mr-2 text-lime">Simple Formula:</strong>220 - Your age</p>
+      <p>Heart rate training is generally split into five progressive levels:</p>
+      {zones.map(([name, text]) => (
+        <p><strong class="text-lime">{name}</strong> - {text}</p>
+      ))}
+    </section>
+
+    <h3 class={h3}>Cardio Activities 🏃‍♂️</h3>
+    <div id="cardio-list" class="mb-6 flex flex-wrap justify-center gap-6"></div>
+
+    <h3 class={h3}>Find your heart rate ❤️‍🔥</h3>
+    <label for="age" class="mb-2 block text-lime">Enter your age</label>
+    <input type="text" inputmode="numeric" id="age" placeholder="Age(Number)" class={field} />
+
+    <label for="zone" class="mb-2 mt-4 block text-lime">Select Zone 🔥</label>
+    <select name="Zone" id="zone" class={field}>
+      {[1, 2, 3, 4, 5].map((n) => <option value={`zone${n}`}>Zone{n}</option>)}
+    </select>
+    <br>
+    <button id="heartcalculatebtn" class={`${btn} my-4 block`}>Calculate</button>
+
+    <h3 class={h3}>Your heart rate each zone:</h3>
+    <div id="result" class="mb-6 w-fit whitespace-nowrap text-lg">0.0</div>
+
+    <a href="/" class={btn}>← Back to Home</a>
+  </div>
+
+  <script is:inline src="/js/script.js"></script>
+  <script is:inline src="/js/heart.js"></script>
+  <script is:inline src="/js/cardio.js"></script>
+</Layout>

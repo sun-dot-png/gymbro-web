@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@import "tailwindcss";
+
+@theme {
+  --color-page: #121417;
+  --color-card: #181c21;
+  --color-input: #121417;
+  --color-line: #343c43;
+  --color-fg: #f8f9fa;
+  --color-muted: #aab2ba;
+  --color-lime: #b5ff4e;
+  --color-lime-hover: #9ee63c;
+  --color-on-lime: #121417;
+  --color-glow: rgba(181, 255, 78, 0.12);
+  --color-box-line: transparent;
+  --color-soft: #c9d1d9;
+  --color-glass-line: #b5ff4e66;
+  --color-box-line: #b5ff4e66;
+  --color-orange: #ff6b00;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* โหมดสว่าง: เปลี่ยนแค่ค่าสี */
+body.light-mode {
+  --color-page: #f4f6f8;
+  --color-card: #ffffff;
+  --color-input: #f4f6f8;
+  --color-line: #dee2e6;
+  --color-fg: #121417;
+  --color-muted: #6c757d;
+  --color-lime: #2e7d32;
+  --color-lime-hover: #1b5e20;
+  --color-on-lime: #ffffff;
+  --color-glow: rgba(46, 125, 50, 0.12);
+  --color-box-line: #2e7d32;
+  --color-soft: #495057;
+  --color-glass-line: #2e7d32;
+  --color-box-line: #2e7d32;
+  --color-orange: #e56024;
+}
+
+/*Status*/
+.bmi-status { white-space: normal; }
+.bmi-underweight { background: rgba(52, 152, 219, 0.15); color: #3498db; }
+.bmi-normal      { background: rgba(46, 204, 113, 0.15); color: #2ecc71; }
+.bmi-overweight  { background: rgba(255, 193, 7, 0.15);  color: #ffc107; }
+.bmi-obese1      { background: rgba(255, 107, 0, 0.15);  color: #ff6b00; }
+.bmi-obese2      { background: rgba(231, 76, 60, 0.15);  color: #e74c3c; }
