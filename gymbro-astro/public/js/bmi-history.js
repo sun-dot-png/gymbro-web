@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
     async function updateHistoryList() {
         if (!historyList) return;
         const res = await fetch("/api/bmi")
-        if(res.status === 401) {location.href = "/login.html"; return;}
+        if(res.status === 401) {location.href = "/login"; return;}
         const rows = await res.json()
     
     historyList.innerHTML = "";

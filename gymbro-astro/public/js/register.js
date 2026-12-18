@@ -28,7 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (response.ok && data.success){
                 alert(data.message)
-                window.location.href = "login.html";
+                window.location.href = "/login";
             } else {
                 alert(data.message || "Register failed")
             }
