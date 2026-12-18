@@ -6,7 +6,7 @@
             const data = await response.json()
             if (!response.ok || !data.isLoggedIn){
                 alert("Login first !")
-                window.location.href = "login.html"
+                window.location.href = "/login"
                 return;
             }
             const nameDisplay = document.getElementById("displayName")
