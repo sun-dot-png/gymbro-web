@@ -1,4 +1,4 @@
-const openModal = (id) => bootstrap.Modal.getOrCreateInstance(document.getElementById(id)).show()
+const openModal = (id) => document.getElementById(id).showModal()
 let currentGoal = ""
 
 async function loadGoal(params) {
@@ -69,13 +69,14 @@ async function sendUpdate(url, body, modalId, onSuccess = loadProfile) {
     try{
         const res = await fetch(url, {
             method: "PUT",
+            credentials: "include",
             headers: {"Content-Type": "application/json"},
             body: JSON.stringify(body)
         })
         const data = await res.json()
-        alert(data.message || (res.ok ? "Save" : "Failed"))
+        alert(data.message || (res.ok ? "Saved" : "Failed"))
         if(res.ok && data.success){
-            bootstrap.Modal.getOrCreateInstance(document.getElementById(modalId)).hide()
+            document.getElementById(modalId).close()
             document.getElementById(modalId).querySelector("form").reset()
             onSuccess()
         }

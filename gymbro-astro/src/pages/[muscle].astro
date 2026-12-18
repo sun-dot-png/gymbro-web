@@ -1,0 +1,32 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { muscles } from "../data/muscles.js";
+
+export function getStaticPaths() {
+  return muscles.map((m) => ({ params: { muscle: m.slug }, props: { m } }));
+}
+const { m } = Astro.props;
+---
+<Layout title={`GymBro - ${m.title}`}>
+  <div class="mx-auto max-w-[1320px] px-3 py-6">
+    <header class="mb-6 flex items-center justify-between">
+      <a href="/" class="text-5xl font-bold">
+        <span class="text-[#6c757d]">Gym</span><span class="text-lime">Bro</span>
+      </a>
+      <button id="theme-toggle" title="Toggle Theme" class="flex size-[45px] cursor-pointer items-center justify-center rounded-full border border-lime hover:bg-lime">
+        <span id="theme-icon">🌙</span>
+      </button>
+    </header>
+
+    <h3 class="mb-4 text-[1.75rem] font-medium text-lime">{m.title}</h3>
+    <p class="mb-4 text-lime">What is {m.title} Muscle ?</p>
+    <p class="mb-4 text-lime">{m.description}</p>
+
+    <div id="exercise-list" data-muscle={m.dbName} class="mb-6 flex flex-wrap justify-center gap-6"></div>
+
+    <a href="/weight" class="inline-block rounded-md border border-lime px-6 py-1.5 text-lime hover:bg-lime hover:text-on-lime">← Back</a>
+  </div>
+
+  <script is:inline src="/js/script.js"></script>
+  <script is:inline src="/js/exercises.js"></script>
+</Layout>

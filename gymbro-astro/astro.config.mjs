@@ -1,14 +1,26 @@
-// @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig } from "astro/config";
+import tailwindcss from "@tailwindcss/vite";
 
-import tailwindcss from '@tailwindcss/vite';
+const api = "http://localhost:3000";
 
-// https://astro.build/config
+const onlyNonGet = {
+  target: api,
+  bypass: (req) => (req.method === "GET" ? req.url : null),
+};
+
 export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
-    server:{
-      proxy:{"/api": "http://localhost:3000"},
+    server: {
+      proxy: {
+        "/api": api,
+        "/check-auth": api,
+        "/logout": api,
+        "/forgot-password": api,
+        "/reset-password": api,
+        "/login": onlyNonGet,
+        "/register": onlyNonGet,
+      },
     },
   },
 });
