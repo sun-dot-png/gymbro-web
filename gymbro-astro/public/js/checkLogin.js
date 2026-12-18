@@ -13,6 +13,6 @@
             if (nameDisplay) nameDisplay.textContent = data.username
         } catch(err) {
             console.error("Auth check error:", err)
-            window.location.href = "login.html"
+            window.location.href = "/login"
         }
     })
